@@ -193,3 +193,16 @@ if(hasSubject){ var s=app.open(new File(dir+"/subject.png"));
   doc.activeLayer=doc.layers[0]; }
 addText("front");
 """ % (json.dumps(records), "true" if has_subject else "false")
+
+def main():
+    import argparse
+    p = argparse.ArgumentParser(description="Overlay three-level typography on a photo")
+    p.add_argument("--photo", required=True); p.add_argument("--spec", required=True)
+    p.add_argument("--out", required=True); p.add_argument("--mask")
+    p.add_argument("--layout", choices=sorted(LAYOUTS), default="spiral")
+    a = p.parse_args()
+    levels = json.loads(Path(a.spec).read_text(encoding="utf-8"))
+    print(typeset(a.photo, levels, a.out, layout=a.layout, subject_mask=a.mask))
+
+if __name__ == "__main__":
+    main()
